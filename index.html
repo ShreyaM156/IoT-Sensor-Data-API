@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Sensor Monitoring Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>IoT Monitor</h2>
+        <p class="side-label">MAIN MENU</p>
+        <a href="#dashboard" class="active">Dashboard</a>
+        <a href="#add-sensor">Add Sensor Data</a>
+        <a href="#readings">Sensor Readings</a>
+        <div class="sidebar-footer">IoT Data Collection System</div>
+    </div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Sensor Monitoring Dashboard</h1>
+                <p>Monitor temperature and humidity across IoT devices.</p>
+            </div>
+            <span class="status">● System Dashboard</span>
+        </header>
+
+        <section id="dashboard">
+            <h2>Overview</h2>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <p>Total Readings</p>
+                    <h2 id="totalReadings">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Average Temperature</p>
+                    <h2 id="avgTemperature">-- °C</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Average Humidity</p>
+                    <h2 id="avgHumidity">-- %</h2>
+                </div>
+            </div>
+        </section>
+
+        <section id="add-sensor" class="panel">
+            <h2>Add Sensor Reading</h2>
+            <p>Enter the sensor details below.</p>
+
+            <form id="sensorForm">
+                <label for="deviceId">Device ID</label>
+                <input type="text" id="deviceId" placeholder="Example: ESP32_001" required>
+
+                <label for="temperature">Temperature (°C)</label>
+                <input type="number" id="temperature" step="any" placeholder="Enter temperature" required>
+
+                <label for="humidity">Humidity (%)</label>
+                <input type="number" id="humidity" step="any" placeholder="Enter humidity" required>
+
+                <button type="submit">Submit Sensor Data</button>
+            </form>
+
+            <p id="message"></p>
+        </section>
+
+        <section id="readings" class="panel">
+            <div class="table-heading">
+                <div>
+                    <h2>Sensor Readings</h2>
+                    <p>Recorded measurements from all devices.</p>
+                </div>
+                <button onclick="loadReadings()">Refresh Data</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Device ID</th>
+                            <th>Temperature</th>
+                            <th>Humidity</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="readingsTable">
+                        <tr>
+                            <td colspan="5">Loading readings...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
