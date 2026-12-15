@@ -1,6 +1,5 @@
 
-const API_URL = "http://127.0.0.1:5000/api/sensor-data";
-
+const API_URL = "/api/sensor-data";
 // Load sensor readings from Flask API
 async function loadReadings() {
     const table = document.getElementById("readingsTable");
